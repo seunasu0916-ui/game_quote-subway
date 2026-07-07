@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>정거장의 문장 — 지하철 명언 게임</title>
+<meta name="description" content="지하철에서 즐기는 전세계 명언 카드 게임. 원문과 한국어 번역, 의미 해설, 퀴즈까지.">
+<meta name="theme-color" content="#12203A">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <div class="header">
+    <div>
+      <div class="brand">Subway Aphorism Line</div>
+      <div class="brand-title">정거장의 문장</div>
+    </div>
+    <div class="streak-badge">오늘 탄 정거장<br><b id="statSeen">0</b> / <span id="statTotal">0</span></div>
+  </div>
+
+  <div class="mode-tabs">
+    <button class="mode-tab active" id="modeStudyTab">📖 학습</button>
+    <button class="mode-tab" id="modeQuizTab">🎯 퀴즈</button>
+  </div>
+
+  <!-- ===== 학습 모드 ===== -->
+  <div id="studyView">
+
+    <div class="line-wrap">
+      <div class="line-track">
+        <div class="line-fill" id="lineFill"></div>
+        <div class="train-emoji" id="trainEmoji">🚇</div>
+      </div>
+      <div class="stations" id="stationsRow"></div>
+    </div>
+
+    <div class="stage">
+      <div class="ticket" id="ticket">
+        <div class="face front">
+          <div class="tag-row">
+            <span class="lang-pill" id="langPill">EN</span>
+            <span class="station-no" id="stationNoFront">001 · 104</span>
+          </div>
+          <span class="category-pill" id="categoryPill">#영화</span>
+          <div class="quote-original" id="quoteOriginal">문장을 불러오는 중...</div>
+          <div class="source-line" id="sourceLine"></div>
+          <div class="flip-hint">탭해서 한국어 번역 보기 ↻</div>
+        </div>
+        <div class="face back">
+          <div class="tag-row">
+            <span class="lang-pill" id="langPillBack">EN</span>
+            <span class="station-no" id="stationNoBack">001 · 104</span>
+          </div>
+          <div class="kr-block">
+            <div class="kr-label">한국어 번역</div>
+            <div class="kr-text" id="koreanText"></div>
+          </div>
+          <div>
+            <div class="meaning-label">이 문장의 의미</div>
+            <div class="meaning-text" id="meaningText"></div>
+          </div>
+          <div class="author-line" id="authorLine"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-fav" id="favBtn" title="즐겨찾기">☆</button>
+      <button class="btn btn-next" id="nextBtn">다음 역으로 →</button>
+    </div>
+
+    <div class="footer">
+      <span>즐겨찾기 <b id="favCount">0</b>개 저장됨</span>
+      <button id="resetBtn">진행 상황 초기화</button>
+    </div>
+
+  </div>
+
+  <!-- ===== 퀴즈 모드 ===== -->
+  <div id="quizView" class="hidden">
+
+    <div class="quiz-card">
+      <div class="quiz-prompt">이 말을 한 사람은 누구일까요?</div>
+      <div class="quiz-question" id="quizQuestion">불러오는 중...</div>
+      <div class="quiz-source" id="quizSource"></div>
+
+      <div class="quiz-options" id="quizOptions"></div>
+
+      <div class="quiz-feedback hidden" id="quizFeedback"></div>
+    </div>
+
+    <div class="controls" style="margin-top:14px;">
+      <button class="btn btn-next hidden" id="quizNextBtn">다음 문제 →</button>
+    </div>
+
+    <div class="quiz-score" id="quizScore">정답 0 / 0문제</div>
+
+  </div>
+
+</div>
+
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "정거장의 문장 — 지하철 명언 게임",
+  "short_name": "정거장의 문장",
+  "description": "지하철에서 즐기는 전세계 명언 카드 게임. 원문, 한국어 번역, 의미 해설, 퀴즈까지.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#12203A",
+  "theme_color": "#12203A",
+  "lang": "ko",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
